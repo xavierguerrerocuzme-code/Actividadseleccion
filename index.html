@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Selectores</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        .contenedor{
+            margin-bottom: 50px;
+        }
+
+        #cuadroColor{
+            width: 250px;
+            height: 250px;
+            border: 1px solid black;
+            margin-top: 10px;
+        }
+
+        #cuadroImagen{
+            width: 300px;
+            height: 250px;
+            border: 1px solid black;
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #cuadroImagen img{
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        button{
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h3>1. Seleccionar un color y mostrarlo en un DIV</h3>
+
+    <div class="contenedor">
+        <label>Seleccione:</label>
+
+        <select id="color">
+            <option value="red">Rojo</option>
+            <option value="yellow">Amarillo</option>
+            <option value="blue">Azul</option>
+        </select>
+
+        <br>
+
+        <button onclick="mostrarColor()">Mostrar</button>
+
+        <div id="cuadroColor"></div>
+    </div>
+
+    <h3>2. Seleccionar una imagen y mostrarla en un DIV</h3>
+
+    <div class="contenedor">
+        <label>Seleccione:</label>
+
+        <select id="vehiculo">
+            <option value="carro.png">Carro</option>
+            <option value="moto.png">Moto</option>
+            <option value="bicicleta.png">Bicicleta</option>
+        </select>
+
+        <br>
+
+        <button onclick="mostrarImagen()">Mostrar</button>
+
+        <div id="cuadroImagen"></div>
+    </div>
+
+    <script>
+        function mostrarColor() {
+            let color = document.getElementById("color").value;
+            document.getElementById("cuadroColor").style.backgroundColor = color;
+        }
+
+        function mostrarImagen() {
+            let imagen = document.getElementById("vehiculo").value;
+
+            document.getElementById("cuadroImagen").innerHTML =
+                `<img src="${imagen}" alt="Vehículo">`;
+        }
+    </script>
+
+</body>
+</html>
